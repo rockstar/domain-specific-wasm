@@ -1,0 +1,5 @@
+out/
+wasi-sdk/
+plugin.c
+plugin.h
+plugin_component_type.o

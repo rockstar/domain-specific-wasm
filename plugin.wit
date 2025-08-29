@@ -1,0 +1,40 @@
+package rustforge:plugin;
+
+interface types {
+
+    enum request-method {
+        GET,
+        POST,
+        PUT,
+        DELETE
+    }
+
+    record header {
+        name: string,
+        value: string
+    }
+
+    record response {
+        status: u16,
+        headers: list<header>,
+        body: option<string>
+    }
+
+    record request-error {
+        message: string
+    }
+}
+
+interface host {
+    use types.{request-method, request-error, header, response};
+
+    print: func(message: string);
+    request: func(url: string, method: request-method, headers: list<header>, body: option<string>) -> result<response, request-error>;
+}
+
+world plugin {
+    import host;
+
+    export initialize: func();
+    export destroy: func();
+}
